@@ -1,5 +1,5 @@
 # More than a game
-**Live site (GitHub Pages):** https://YOUR-USERNAME.github.io/YOUR-REPO/   <!-- [EDIT] replace with your tested link -->
+**Live site (GitHub Pages):** https://ashh-008.github.io/ma1800-web-art-project/
 
 A hand-coded HTML and CSS artwork about gaming, play and identity. No JavaScript is used.
 
