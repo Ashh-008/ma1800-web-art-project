@@ -31,7 +31,7 @@ During the development of the project, I used online resources to understand spe
 
 * MDN Web Docs –  HTML image embed element: I used this reference to check how to embed the coin and player GIFs with the src, alt, width and height attributes.
 * MDN Web Docs – HTML images: I used this guide to write alt text for the images, including leaving the alt empty on the small decorative coin in the HUD so it is not read out.
-* W3Schools – HTML Links: I used this tutorial to learn how <a href> works between pages. I also used its example of placing an <img> inside an <a>, which I used for the HUD coin, the player sprite and the coins in the bonus level.
+* W3Schools – HTML Links: I used this tutorial to learn how works between pages. I also used its example of placing an <img> inside an <a>, which I used for the HUD coin, the player sprite and the coins in the bonus level.
 * MDN Web Docs – :target pseudo-class: I used this page to understand how to hide content until a link points to it, which I used for the character sheets and the title menu without JavaScript.
 * MDN Web Docs – Subsequent-sibling combinator: I used this page to write the selector that makes the whisper link appear only while the profile box before it is hovered.
 * MDN Web Docs – Using CSS custom properties (variables): I used this to store my five colours on :root and reuse them with var() across the stylesheet.
