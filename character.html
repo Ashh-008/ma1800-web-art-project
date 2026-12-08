@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose a character</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- character select -->
+<div class="hud"><img src="assets/coin.gif" alt="" width="24" height="24"> ♥♥♥ 003</div>
+<main>
+  <h1>Choose a character</h1>
+  <!-- hover the sprite for 1UP? -->
+  <a class="sprite" href="bonus.html"><img src="assets/player.gif" alt="A small green pixel character that glitches (link to the bonus level)" width="108" height="72"><span>1UP?</span></a>
+
+  <!-- #knight etc. -> :target in the css -->
+  <div class="picker">
+    <a href="#knight">♞</a>
+    <a href="#mage">✦</a>
+    <a href="#rogue">☻</a>
+  </div>
+
+  <!-- where 'avatar' comes from, see credits -->
+  <p class="era">Era: 1986, online avatars.</p>
+  <p>In 1986, Lucasfilm's Habitat let people on an early online service choose an "avatar" to stand in for them. This is that choice.</p>
+  <p class="blink">Click a character...</p>
+
+  <div id="knight" class="sheet box">
+    <h2>The Knight</h2>
+    <p>Braver than I am. Walks into the room first.</p>
+    <a href="social.html#knight">Join as the Knight ▶</a>
+    <p>Courage</p><div class="bar" style="width: 200px"></div>
+    <p>Doubt</p><div class="bar" style="width: 40px"></div>
+  </div>
+
+  <div id="mage" class="sheet box">
+    <h2>The Mage</h2>
+    <p>Quiet and curious. Always one spell ahead.</p>
+    <a href="social.html#mage">Join as the Mage ▶</a>
+    <p>Courage</p><div class="bar" style="width: 90px"></div>
+    <p>Doubt</p><div class="bar" style="width: 120px"></div>
+  </div>
+
+  <!-- rogue skips ahead to the saves -->
+  <div id="rogue" class="sheet box">
+    <h2>The Rogue</h2>
+    <p>Nobody here knows my name. I can try being someone else.</p>
+    <a href="saves.html">Skip ahead: open the save files ▶</a>
+    <p>Courage</p><div class="bar" style="width: 140px"></div>
+    <p>Doubt</p><div class="bar" style="width: 160px"></div>
+  </div>
+
+    <a class="back" href="index.html">◀ quit to title screen</a>
+</main>
+</body>
+</html>

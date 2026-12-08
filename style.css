@@ -1,0 +1,365 @@
+/* shared by all pages */
+
+/* colours as variables so i only change them in one place */
+/* colour variables */
+:root {
+  --screen: #1B1030;
+  --success: #00C896;
+  --glitch: #FF4D9D;
+  --menu: #7C5CFF;
+  --coin: #FFB800;
+}
+
+/* page background, font, flicker animation */
+body {
+  background: var(--screen);
+  color: white;
+  font-family: "Courier New", monospace;  /* terminal look */
+  font-size: 18px;
+  line-height: 1.6;
+  animation: flicker 7s infinite;         /* see flicker below */
+}
+
+/* centred column */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* scanlines. pointer-events none so clicks still go through */
+/* scanline overlay, clicks pass through */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(rgba(0,0,0,0.3) 0px, rgba(0,0,0,0.3) 1px, transparent 1px, transparent 3px);
+}
+
+/* dims the page for a split second every so often */
+/* flicker animation */
+@keyframes flicker {
+  0% { opacity: 1; }
+  93% { opacity: 1; }
+  95% { opacity: 0.85; }
+  97% { opacity: 1; }
+}
+
+/* pixel font for headings only, courier if it fails to load */
+/* pixel font for headings */
+h1, h2 {
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-weight: normal;
+  line-height: 1.4;
+}
+h1 {
+  font-size: 32px;
+  color: var(--coin);
+  text-shadow: 4px 4px 0 var(--menu);   /* no blur on the shadow */
+}
+h2 {
+  font-size: 16px;
+  color: var(--success);
+}
+
+/* the main content block on most pages */
+/* bordered box with hard shadow */
+.box {
+  border: 4px solid var(--menu);
+  box-shadow: 6px 6px 0 var(--glitch);
+  padding: 16px 20px;
+  margin: 24px 0;
+}
+
+/* links are just green, no underline */
+/* green links, no underline */
+a {
+  color: var(--success);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--coin);
+}
+
+/* menu list */
+.menu {
+  list-style: none;
+  padding: 0;
+}
+.menu a {
+  display: block;
+  padding: 10px 0 10px 30px;   /* room for the arrow */
+  font-size: 22px;
+}
+/* arrow only shows on hover, like a menu cursor */
+/* arrow shown on hover */
+.menu a::before {
+  content: "▶";
+  margin-left: -30px;
+  margin-right: 14px;
+  opacity: 0;
+}
+.menu a:hover::before {
+  opacity: 1;
+}
+
+/* blinking text */
+.blink {
+  color: var(--coin);
+  animation: blink 1.2s infinite;
+}
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* the way back at the bottom of pages */
+/* back links */
+.back {
+  display: block;
+  margin-top: 50px;
+}
+
+/* character buttons (also the 2010 look links) */
+/* character buttons */
+.picker a {
+  display: inline-block;
+  font-size: 48px;
+  padding: 10px 20px;
+  margin-right: 10px;
+  border: 4px solid var(--menu);
+}
+.picker a:hover {
+  border-color: var(--coin);
+}
+
+/* sheets are hidden until a link to #knight etc. makes one match :target */
+/* hidden until its #id is in the url (:target) */
+.sheet {
+  display: none;
+}
+.sheet:target {
+  display: block;
+}
+
+/* stat bars, the width is set in the html */
+/* stat bar */
+.bar {
+  height: 14px;
+  background: var(--success);
+}
+
+/* invisible until you hover the slot */
+/* hidden until slot is hovered */
+.secret {
+  opacity: 0;
+  color: var(--glitch);
+}
+.slot:hover .secret {
+  opacity: 1;
+}
+.secret:focus {
+  opacity: 1;   /* keyboard users too */
+}
+
+/* darker background for game over */
+/* dark background for game over */
+.over {
+  background: #0a0614;
+}
+/* pink and green text-shadow copies plus a little shake */
+/* glitch text, shaking */
+.glitch {
+  font-family: "Press Start 2P", monospace;
+  font-size: 36px;
+  text-shadow: -4px 0 var(--glitch), 4px 0 var(--success);
+  animation: glitch-move 0.6s infinite;
+}
+@keyframes glitch-move {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-6px, 2px); }
+  50% { transform: translate(5px, -2px); }
+  75% { transform: translate(-3px, 0); }
+  100% { transform: translate(0, 0); }
+}
+/* mostly still, then a quick jump sideways */
+/* occasional jump */
+.broken {
+  animation: jump 3s infinite;
+}
+@keyframes jump {
+  0% { transform: translateX(0); }
+  90% { transform: translateX(0); }
+  92% { transform: translateX(-12px); }
+  94% { transform: translateX(10px); }
+  96% { transform: translateX(0); }
+}
+
+/* less motion = no animations */
+/* no animations if reduced motion is on */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+/* animation-delay (20s) + 'forwards' keeps the final state (fully visible). */
+  .late { opacity: 1; }   /* otherwise the late link never appears */
+}
+
+/* fixed so the HUD stays put when scrolling */
+/* fixed corner display */
+.hud {
+  position: fixed;
+  top: 10px;
+  right: 14px;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 12px;
+  color: var(--coin);
+  z-index: 5;
+}
+/* playtime sits inside its slot, which is position: relative */
+/* container for the playtime */
+.slot {
+  position: relative;
+}
+.time {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  margin: 0;
+  color: var(--coin);
+}
+
+/* title menu stays hidden until the url ends in #menu */
+/* menu list */
+.menu { display: none; }
+.menu:target { display: block; }
+.blink a { color: inherit; }
+
+/* chosen character, :target again */
+/* shown with #knight or #mage */
+.you { display: none; color: var(--coin); }
+.you:target { display: block; }
+
+/* coin icon in the HUD */
+/* align coin with text */
+.hud img { vertical-align: middle; }
+
+/* field is wider than the screen so the page scrolls sideways */
+/* extra wide page, scrolls sideways */
+.field { position: relative; width: 200vw; max-width: none; margin: 0; height: 600px; }
+/* coin positions */
+/* coins positioned absolutely */
+.coin { position: absolute; }
+.c1 { left: 8%; top: 220px; }
+.c2 { left: 22%; top: 380px; }
+.c3 { left: 40%; top: 260px; }
+.c4 { left: 55%; top: 440px; }
+.c5 { left: 90%; top: 320px; }   /* off screen to the right */
+
+/* link that looks like normal text */
+/* link that looks like text */
+.plain { color: inherit; }
+.plain:hover { color: var(--glitch); }
+
+/* label shows when you hover the picture */
+/* 1UP label on hover */
+.sprite { position: relative; display: inline-block; }
+.sprite span { position: absolute; left: 110%; top: 20px; white-space: nowrap; opacity: 0; color: var(--coin); }
+.sprite:hover span, .sprite:focus span { opacity: 1; }
+
+/* ~ = any later sibling, so this shows while the box before it is hovered */
+/* shows when the box above is hovered */
+.whisper { opacity: 0; }
+.box:hover ~ .whisper, .whisper:hover, .whisper:focus-within { opacity: 1; }
+
+/* slot 1 extra text */
+/* text shown on hover */
+.extra { display: none; color: var(--glitch); }
+.slot:hover .extra { display: block; }
+
+/* fades in after 20s */
+.late { opacity: 0; animation: late-in 2s 20s forwards; }
+@keyframes late-in { to { opacity: 1; } }
+
+/* readable only when selected */
+/* text visible only when selected */
+.ghost { color: transparent; }
+.ghost::selection { color: var(--coin); background: var(--screen); }
+
+/* debug menus are always visible */
+/* always-visible menu */
+.menu.debug { display: block; }
+
+/* the Era / Objective line under each title */
+/* era line colour */
+.era { color: var(--coin); }
+
+/* flexbox row that wraps */
+/* flexbox grid of levels */
+.levels { display: flex; flex-wrap: wrap; gap: 14px; margin: 24px 0; }
+.levels a { display: block; width: 190px; padding: 12px; border: 4px solid var(--menu); }
+.levels a:hover { border-color: var(--coin); }
+.levels b { display: block; color: var(--coin); font-family: "Press Start 2P", monospace; font-size: 12px; margin-bottom: 8px; }
+/* ??? until hovered */
+/* swap ??? for real name on hover */
+.locked .real { display: none; }
+.locked:hover .q { display: none; }
+.locked:hover .real { display: inline; }
+
+/* 1991 diagram */
+/* 1991 diagram */
+.diagram { margin: 24px 0; }
+.node { display: inline-block; border: 3px solid var(--success); padding: 6px 10px; }
+.node small { display: none; color: var(--coin); }
+.node:hover small { display: block; }
+
+/* 1993 fake window */
+/* --grey is not defined anywhere so it uses the #c0c0c0 fallback */
+/* fake browser window */
+.window { border: 4px solid var(--grey, #c0c0c0); max-width: 460px; margin: 24px 0; }
+/* window title bar */
+.titlebar { background: var(--menu); color: white; padding: 4px 10px; }
+/* flexbox: image + text */
+.content { display: flex; align-items: center; gap: 14px; padding: 14px; background: rgba(255,255,255,0.08); }
+
+/* same as the character sheets */
+/* hidden until its #id is in the url */
+.look { display: none; margin: 20px 0; }
+.look:target { display: block; }
+/* 2x, pixelated so it doesn't blur */
+/* enlarged, pixelated */
+.look img { width: 216px; height: 144px; image-rendering: pixelated; }
+/* same gif, different filters */
+/* image filters */
+#warm img   { filter: sepia(1) saturate(2.5); }
+#faded img  { filter: grayscale(1) contrast(0.7) brightness(1.2); }
+#neon img   { filter: hue-rotate(160deg) saturate(4); }
+
+/* look links font */
+.looks a { font-size: 16px; font-family: "Press Start 2P", "Courier New", monospace; }
+
+/* stripes */
+/* striped banner */
+.construction {
+  display: inline-block;
+  padding: 8px 14px;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 12px;
+  color: var(--screen);
+  background: repeating-linear-gradient(-45deg, var(--coin) 0px, var(--coin) 14px, #e0a200 14px, #e0a200 28px);
+  border: 3px solid var(--coin);
+}
+/* fake hit counter */
+/* fake hit counter */
+.counter { color: var(--menu); font-size: 14px; }
+
+/* no hover on phones, so show hidden links faintly */
+/* show hidden links on touch screens */
+@media (hover: none) {
+  .secret, .whisper { opacity: 0.4; }
+  .sprite span { opacity: 0.7; }
+  .extra { display: block; }
+}
+/* debug link, show on tab */
+/* show on keyboard focus */
+.late:focus { opacity: 1; }
